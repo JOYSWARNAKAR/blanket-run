@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+amplify.local.json
+.DS_Store
+/.amplify/
+
+.secrets/
+/amplify.local.json
+
+DEMO_SCRIPT.md
+
+SETUP-COMMANDS.md
