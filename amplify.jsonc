@@ -1,0 +1,20 @@
+{
+  "name": "blanket-run-next",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "pnpm install --frozen-lockfile",
+    "build": "pnpm exec adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "blanket-run-next",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
+  }
+}
