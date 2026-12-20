@@ -1,13 +1,13 @@
 # Blanket Run — Next.js + AWS Amplify Gen 3
 
-A small full-stack community board for coordinating winter essentials. People can post a need, volunteers can claim it, and the volunteer can mark it delivered.
+A community donation platform for coordinating winter essentials. The public homepage at `/` shows live community impact and safe previews of open requests; members use `/dashboard` to post, claim, and complete requests.
 
 ## Stack
 
 - **Next.js App Router + React + TypeScript** — application and UI
-- **Tailwind CSS + shadcn/ui-style primitives + Lucide** — responsive SaaS dashboard
+- **Tailwind CSS + shadcn/ui + Motion + Lucide** — responsive public homepage and dashboard
 - **AWS Amplify Gen 3** — AWS hosting, managed PostgreSQL 17, email/password authentication, and a Data API
-- **PostgreSQL row-level security (RLS)** — signed-in community members can read requests; owners create their own requests; volunteers can claim and complete requests
+- **PostgreSQL row-level security (RLS)** — signed-in members can read the request board; public users can only preview open requests and read aggregate impact numbers
 
 The request board is backed by the AWS database. It does not use `localStorage` or hard-coded sample data.
 
@@ -54,23 +54,23 @@ aws login
 aws sts get-caller-identity
 ```
 
-For an organisation using IAM Identity Center, use `aws sso login` instead. Do not create or use root-account access keys. Set the region to Mumbai for this project if available in your account:
+For an organisation using IAM Identity Center, use `aws sso login` instead. Do not create or use root-account access keys. This project is configured for the Sydney region:
 
 ```bash
-aws configure set region ap-south-1
+aws configure set region ap-southeast-2
 ```
 
 ## 4. Database migration (already included)
 
-The SQL migration is already included at `migrations/20261220172400_create_donation_requests.sql`. It creates the `donation_requests` table, indexes it, enables row-level security, and grants signed-in members the permissions needed for the request workflow.
+The SQL migrations in `migrations/` create the `donation_requests` table, add request categories, and expose only safe public request previews and aggregate impact statistics. Signed-in members retain the full request workflow. Public access does not include request notes or account identifiers.
 
 Do not run `aws amplifygen3 local migration create` again unless you are adding a separate schema change. Each migration needs grants and RLS policies before the Amplify Data API can expose its table.
 
 ## 5. Connect Next.js to the Amplify backend
 
-`next.config.ts` and `src/lib/backend.ts` are already included. The browser receives only the backend URL and its publishable key. Never put a database password, AWS secret key, or service-role key in browser code.
+`next.config.ts` and `src/lib/backend.ts` are already included. The browser receives only the backend URL and its publishable key. Never put a database password, AWS secret key, or service-role key in browser code. The homepage reads featured requests from the RLS-protected `featured_requests_public` view and impact totals from the restricted `community_impact()` database function.
 
-Amplify's default auth is email/password. Create an account from the app, then sign in. The board will show records from PostgreSQL.
+Amplify's default auth is email/password. The public homepage is at `/`; create an account or sign in at `/dashboard` to see the full board and use its request workflows.
 
 ## 6. Run locally (optional)
 

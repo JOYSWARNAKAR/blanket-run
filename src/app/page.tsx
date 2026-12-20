@@ -1,5 +1,5 @@
-import { BlanketDashboard } from "@/components/blanket-dashboard";
+import { BlanketHomepage } from "@/components/blanket-homepage";
 
 export default function Home() {
-  return <BlanketDashboard />;
+  return <BlanketHomepage />;
 }
