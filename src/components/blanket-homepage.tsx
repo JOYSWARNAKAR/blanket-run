@@ -354,7 +354,7 @@ function Hero() {
           A little help can make a cold season kinder. Blanket Run brings neighbours who need winter essentials together with people ready to help.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ActionLink href="/dashboard?intent=request" size="lg" className="btn-asym h-11 gap-2 bg-[#244C3A] px-5 text-sm text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1c3e2e]">
+          <ActionLink href="/dashboard?intent=request" size="lg" className="btn-asym h-11 gap-2 bg-[#244C3A] px-5 text-sm text-white shadow-button transition hover:-translate-y-0.5 hover:bg-[#1c3e2e] hover:shadow-button-hover">
             Request help <ArrowRight aria-hidden="true" />
           </ActionLink>
           <ActionLink href="/dashboard?intent=volunteer" variant="outline" size="lg" className="btn-asym-mirror h-11 gap-2 border-[#d9e0d8] bg-white/60 px-5 text-sm text-[#3d5945] transition hover:-translate-y-0.5 hover:bg-white">
@@ -384,7 +384,7 @@ function HeroIllustration() {
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 grid size-[68%] place-items-center rounded-[34%_46%_38%_45%] border border-[#d8e1d7] bg-[#f7f8f2] shadow-[0_24px_70px_rgba(36,76,58,.09)]"
+        className="relative z-10 grid size-[68%] place-items-center rounded-[34%_46%_38%_45%] border border-[#d8e1d7] bg-[#f7f8f2] shadow-card-hover"
       >
         <div className="relative grid size-[70%] place-items-center overflow-hidden rounded-[30%_38%_28%_38%] bg-[#244C3A]">
           <div className="absolute inset-0 opacity-30 [background-image:repeating-linear-gradient(45deg,transparent_0,transparent_12px,#b6c8b7_13px,#b6c8b7_14px)]" />
@@ -394,18 +394,18 @@ function HeroIllustration() {
             <HeartHandshake className="size-11 stroke-[1.35]" />
           </span>
         </div>
-        <span className="absolute -bottom-4 right-[8%] grid size-11 place-items-center rounded-2xl border border-[#e7e9e2] bg-white text-[#244C3A] shadow-sm">
+        <span className="absolute -bottom-4 right-[8%] grid size-11 place-items-center rounded-2xl border border-[#e7e9e2] bg-white text-[#244C3A] shadow-card">
           <Heart className="size-5 fill-[#D6A64F] stroke-[#D6A64F]" />
         </span>
       </motion.div>
       <motion.div
         animate={{ y: [0, 5, 0] }}
         transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[3%] top-[24%] grid size-12 place-items-center rounded-2xl border border-[#e3e7df] bg-white text-[#52745a] shadow-[0_8px_24px_rgba(35,52,40,.06)] sm:size-14"
+        className="absolute left-[3%] top-[24%] grid size-12 place-items-center rounded-2xl border border-[#e3e7df] bg-white text-[#52745a] shadow-card sm:size-14"
       >
         <Snowflake className="size-6" />
       </motion.div>
-      <span className="absolute bottom-[13%] left-[12%] grid size-11 place-items-center rounded-2xl border border-[#e3e7df] bg-white text-[#bf9244] shadow-[0_8px_24px_rgba(35,52,40,.06)]">
+      <span className="absolute bottom-[13%] left-[12%] grid size-11 place-items-center rounded-2xl border border-[#e3e7df] bg-white text-[#bf9244] shadow-card">
         <PackageCheck className="size-5" />
       </span>
       <span className="absolute right-[7%] top-[25%] grid size-10 place-items-center rounded-full bg-[#D6A64F]/20 text-[#8d6a2d]">
@@ -452,7 +452,7 @@ function ImpactSection({ impact, error }: { impact: Impact | null; error: string
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="rounded-xl border border-[#e7eae3] bg-[#FAFAF7] px-4 py-4 sm:px-5 sm:py-5"
+              className="rounded-xl border border-[#e7eae3] bg-[#FAFAF7] px-4 py-4 shadow-card transition-[box-shadow,border-color] hover:border-[#cbd8cc] hover:shadow-card-hover sm:px-5 sm:py-5"
             >
               <p className="text-[clamp(1.65rem,3vw,2.1rem)] font-semibold leading-none tracking-[-.055em] text-[#244C3A]">
                 <CountUp value={impact?.[metric.key] ?? null} />
@@ -489,7 +489,7 @@ function HowItWorks() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.32, delay: index * 0.08 }}
-            className="relative rounded-2xl border border-[#e5e9e2] bg-white p-5 sm:p-6"
+            className="relative rounded-2xl border border-[#e5e9e2] bg-white p-5 shadow-card transition-[box-shadow,border-color] hover:border-[#cbd8cc] hover:shadow-card-hover sm:p-6"
           >
             <div className="flex items-center justify-between">
               <span className="grid size-12 place-items-center rounded-2xl bg-[#E8EFE9] text-[#315d45] [&_svg]:size-5">{step.icon}</span>
@@ -531,15 +531,15 @@ function FeaturedRequests({
           {loading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 grid gap-3 md:grid-cols-3" aria-label="Loading featured requests">
               {Array.from({ length: 3 }, (_, index) => (
-                <div key={index} className="h-[210px] animate-pulse rounded-2xl border border-[#e0e6df] bg-white/70" />
+                <div key={index} className="h-[210px] animate-pulse rounded-2xl border border-[#e0e6df] bg-white/70 shadow-card" />
               ))}
             </motion.div>
           ) : error ? (
-            <motion.p key="error" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-xl border border-[#e0e6df] bg-white p-5 text-base leading-7 text-[#80513e]">
+            <motion.p key="error" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-xl border border-[#e0e6df] bg-white p-5 text-base leading-7 text-[#80513e] shadow-card">
               Open requests are temporarily unavailable: {error}
             </motion.p>
           ) : requests.length === 0 ? (
-            <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-2xl border border-dashed border-[#d6dfd5] bg-white/75 px-5 py-9 text-center">
+            <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-2xl border border-dashed border-[#d6dfd5] bg-white/75 px-5 py-9 text-center shadow-card">
               <p className="text-sm font-semibold text-[#445449]">No open requests right now.</p>
               <p className="mt-2 text-sm leading-6 text-[#68766b]">When a neighbour shares a need, it will appear here.</p>
             </motion.div>
@@ -552,7 +552,7 @@ function FeaturedRequests({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: index * 0.05 }}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl border border-[#e0e6df] bg-white p-5 transition-colors hover:border-[#bacbbb]"
+                  className="rounded-2xl border border-[#e0e6df] bg-white p-5 shadow-card transition-[box-shadow,border-color] hover:border-[#bacbbb] hover:shadow-card-hover"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#E8EFE9] text-[#3f694b] [&_svg]:size-[18px]">{categoryIcon(request.category)}</span>
@@ -594,13 +594,13 @@ function CommunityImpact() {
       <div className="relative mx-auto grid aspect-square w-full max-w-[420px] place-items-center rounded-[34px] border border-[#e3e8e1] bg-[#E8EFE9]">
         <div className="absolute inset-[12%] rounded-full border border-[#cad9cb]" />
         <div className="absolute inset-[25%] rounded-full border border-[#cad9cb]" />
-        <span className="absolute left-[18%] top-[22%] grid size-12 place-items-center rounded-2xl bg-white text-[#446b4a] shadow-sm">
+        <span className="absolute left-[18%] top-[22%] grid size-12 place-items-center rounded-2xl bg-white text-[#446b4a] shadow-card">
           <HeartHandshake className="size-6" />
         </span>
-        <span className="absolute bottom-[22%] right-[18%] grid size-12 place-items-center rounded-2xl bg-white text-[#9a7436] shadow-sm">
+        <span className="absolute bottom-[22%] right-[18%] grid size-12 place-items-center rounded-2xl bg-white text-[#9a7436] shadow-card">
           <PackageCheck className="size-6" />
         </span>
-        <span className="relative z-10 grid size-24 place-items-center rounded-[28px] bg-[#244C3A] text-white shadow-[0_16px_34px_rgba(36,76,58,.18)]">
+        <span className="relative z-10 grid size-24 place-items-center rounded-[28px] bg-[#244C3A] text-white shadow-card-hover">
           <HeartHandshake className="size-11 stroke-[1.4]" />
         </span>
         <span className="absolute right-[20%] top-[22%] size-2 rounded-full bg-[#D6A64F]" />
@@ -637,7 +637,7 @@ function CommunityImpact() {
 function FinalCallToAction() {
   return (
     <section className="px-5 pb-16 sm:px-8 sm:pb-20">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#244C3A] px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#244C3A] px-6 py-12 text-center text-white shadow-card-hover sm:px-12 sm:py-16">
         <div className="pointer-events-none absolute -right-10 -top-20 size-64 rounded-full border border-white/10" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-2 -top-12 size-48 rounded-full border border-white/10" aria-hidden="true" />
         <p className="text-xs font-bold uppercase tracking-[.14em] text-[#d2dfd2]">There is a place for everyone</p>

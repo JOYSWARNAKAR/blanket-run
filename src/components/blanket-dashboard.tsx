@@ -309,7 +309,7 @@ function DashboardContent() {
   if (!ready) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#f8f8f4] px-5">
-        <div className="flex items-center gap-3 rounded-2xl border border-[#e5e9e2] bg-white px-5 py-4 text-sm text-[#65736a] shadow-sm">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#e5e9e2] bg-white px-5 py-4 text-sm text-[#65736a] shadow-card">
           <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
           Connecting to Blanket Run…
         </div>
@@ -334,7 +334,7 @@ function DashboardContent() {
   return (
     <div className="min-h-screen bg-[#f8f8f4] text-[#26342c]">
       <div className="mx-auto flex min-h-screen max-w-[1680px]">
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-[#e7e9e2] bg-[#fbfbf8] px-5 py-6 lg:flex">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] flex-col border-r border-[#e7e9e2] bg-[#fbfbf8] px-5 py-6 shadow-sidebar lg:flex">
           <Brand />
           <div className="mt-10">
             <p className="px-3 text-xs font-bold uppercase tracking-[.14em] text-[#718075]">Workspace</p>
@@ -629,7 +629,7 @@ function Overview({
         </div>
 
         <aside className="space-y-4">
-          <Card className="border-[#e5e9e2] bg-white p-5 shadow-[0_1px_2px_rgba(27,39,30,.03)]">
+          <Card className="border-[#e5e9e2] bg-white p-5 shadow-card">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-[#66766b]">Community impact</p>
@@ -725,7 +725,7 @@ function RequestsPage({
         <Button onClick={onCreate}><Plus /> New request</Button>
       </section>
 
-      <section aria-label="Request filters" className="mt-6 rounded-2xl border border-[#e5e9e2] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,30,.03)] sm:p-5">
+      <section aria-label="Request filters" className="mt-6 rounded-2xl border border-[#e5e9e2] bg-white p-4 shadow-card sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <label className="relative block w-full lg:max-w-sm">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#96a097]" />
@@ -743,7 +743,7 @@ function RequestsPage({
               id="category-filter"
               value={categoryFilter}
               onChange={(event) => onCategoryFilter(event.target.value as Category | "all")}
-              className="h-10 min-w-40 rounded-xl border border-[#e2e7df] bg-white px-3 text-sm font-medium text-[#536257] outline-none transition focus-visible:ring-2 focus-visible:ring-[#527d61]"
+              className="h-10 min-w-40 rounded-xl border border-[#e2e7df] bg-white px-3 text-sm font-medium text-[#536257] outline-none transition-[border-color,box-shadow] focus-visible:border-[#527d61] focus-visible:ring-2 focus-visible:ring-[#527d61]/30 focus-visible:shadow-focus"
             >
               <option value="all">All categories</option>
               {categories.map((category) => (
@@ -835,7 +835,7 @@ function MetricCard({
     blue: "bg-[#edf1f3] text-[#58717b]",
   };
   return (
-    <Card className="border-[#e5e9e2] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,30,.03)] sm:p-5">
+    <Card className="border-[#e5e9e2] bg-white p-4 shadow-card transition-[box-shadow,border-color] hover:border-[#cbd8cc] hover:shadow-card-hover sm:p-5">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-sm font-medium text-[#66766b]">{label}</p>
@@ -875,7 +875,7 @@ function RequestCard({
 
   return (
     <motion.article variants={cardVariants} whileHover={{ y: -2 }} transition={{ duration: 0.16 }} className="h-full">
-      <Card className="h-full border-[#e5e9e2] bg-white p-4 shadow-[0_1px_2px_rgba(27,39,30,.03)] transition-shadow hover:shadow-[0_8px_24px_rgba(35,75,58,.08)] sm:p-5">
+      <Card className="h-full border-[#e5e9e2] bg-white p-4 shadow-card transition-[box-shadow,border-color] hover:border-[#cbd8cc] hover:shadow-card-hover sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#edf3eb] text-[#42684a]">{icon}</span>
           <div className="flex flex-wrap justify-end gap-1.5">
@@ -993,7 +993,7 @@ function CreateRequestDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-lg overflow-y-auto rounded-2xl border-[#e5e9e2] bg-[#fffefa] p-0 shadow-[0_24px_80px_rgba(31,49,37,.2)] sm:max-w-lg">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-lg overflow-y-auto rounded-2xl border-[#e5e9e2] bg-[#fffefa] p-0 shadow-dialog sm:max-w-lg">
         <DialogHeader className="border-b border-[#edf0eb] px-5 py-5 sm:px-6">
           <div className="flex items-start gap-3 pr-7">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eaf0e8] text-[#315d45]"><HandHeart className="h-5 w-5" /></span>
@@ -1011,7 +1011,7 @@ function CreateRequestDialog({
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Category">
-              <select name="category" defaultValue="winter" className="h-10 w-full rounded-xl border border-[#e1e6de] bg-white px-3 text-sm text-[#36483b] outline-none focus-visible:ring-2 focus-visible:ring-[#527d61]">
+              <select name="category" defaultValue="winter" className="h-10 w-full rounded-xl border border-[#e1e6de] bg-white px-3 text-sm text-[#36483b] outline-none transition-[border-color,box-shadow] focus-visible:border-[#527d61] focus-visible:ring-2 focus-visible:ring-[#527d61]/30 focus-visible:shadow-focus">
                 {categories.map((category) => <option key={category.value} value={category.value}>{category.label}</option>)}
               </select>
             </Field>
@@ -1024,7 +1024,7 @@ function CreateRequestDialog({
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Urgency">
-              <select name="urgency" defaultValue="normal" className="h-10 w-full rounded-xl border border-[#e1e6de] bg-white px-3 text-sm text-[#36483b] outline-none focus-visible:ring-2 focus-visible:ring-[#527d61]">
+              <select name="urgency" defaultValue="normal" className="h-10 w-full rounded-xl border border-[#e1e6de] bg-white px-3 text-sm text-[#36483b] outline-none transition-[border-color,box-shadow] focus-visible:border-[#527d61] focus-visible:ring-2 focus-visible:ring-[#527d61]/30 focus-visible:shadow-focus">
                 <option value="low">Flexible</option>
                 <option value="normal">Normal</option>
                 <option value="urgent">Urgent</option>
@@ -1108,7 +1108,7 @@ function AuthScreen({
         </div>
       </section>
       <section className="mx-auto flex w-full max-w-[480px] items-center py-5 sm:py-0">
-        <Card className="w-full border-[#e4e9e2] bg-white shadow-[0_12px_42px_rgba(36,76,58,.06)]">
+        <Card className="w-full border-[#e4e9e2] bg-white shadow-card">
           <CardContent className="px-5 pb-6 pt-6 sm:px-6 sm:pt-7">
             <Link href="/" className="mb-4 inline-flex h-10 w-fit items-center gap-1 rounded-lg px-3 text-sm font-medium text-[#68766b] transition-colors hover:bg-[#f1f4ef] hover:text-[#244C3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#527d61]">
               <ArrowLeft className="size-3.5" /> Back to home

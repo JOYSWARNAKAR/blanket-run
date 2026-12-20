@@ -101,6 +101,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   --text-base--line-height: 1.6;
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.5;
+  --shadow-card: 0 2px 8px rgba(25, 45, 30, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(25, 45, 30, 0.09);
+  --shadow-dialog: 0 16px 48px rgba(20, 35, 25, 0.14);
+  --shadow-popover: 0 12px 32px rgba(20, 35, 25, 0.11);
+  --shadow-sidebar: 4px 0 16px rgba(25, 45, 30, 0.045);
+  --shadow-button: 0 2px 6px rgba(35, 75, 58, 0.13);
+  --shadow-button-hover: 0 5px 12px rgba(35, 75, 58, 0.17);
+  --shadow-focus: 0 2px 8px rgba(35, 75, 58, 0.1);
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
