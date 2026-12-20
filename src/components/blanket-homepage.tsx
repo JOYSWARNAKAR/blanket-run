@@ -237,7 +237,7 @@ export function BlanketHomepage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-[#FAFAF7] text-[#252925]">
+      <div className="min-h-screen overflow-x-clip bg-background text-foreground">
         <SiteHeader mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
         <main>
           <Hero />
@@ -271,21 +271,21 @@ function SiteHeader({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e7e9e2] bg-[#FAFAF7]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
       <nav aria-label="Main navigation" className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
-        <Link href="/" aria-label="Blanket Run home" className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#527d61]">
-          <span className="grid size-10 place-items-center rounded-[13px] bg-[#244C3A] text-white">
+        <Link href="/" aria-label="Blanket Run home" className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span className="grid size-10 place-items-center rounded-[13px] bg-primary text-primary-foreground">
             <Snowflake className="size-5" aria-hidden="true" />
           </span>
           <span>
-            <span className="block text-base font-bold tracking-[-.045em] text-[#263b2f]">Blanket Run</span>
-            <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[.1em] text-[#68766b]">Warmth, delivered together</span>
+            <span className="block text-base font-bold tracking-[-.045em] text-primary">Blanket Run</span>
+            <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[.1em] text-muted-foreground">Warmth, delivered together</span>
           </span>
         </Link>
 
         <div className="hidden items-center gap-7 md:flex">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} className="text-sm font-medium text-[#68746a] transition-colors hover:text-[#244C3A]">
+            <a key={item.href} href={item.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
               {item.label}
             </a>
           ))}
@@ -293,7 +293,7 @@ function SiteHeader({
 
         <div className="hidden items-center gap-2 sm:flex">
           <ActionLink href="/dashboard" variant="ghost">Sign in</ActionLink>
-          <ActionLink href="/dashboard?intent=request" className="btn-asym bg-[#244C3A] text-white hover:bg-[#1c3e2e]">
+          <ActionLink href="/dashboard?intent=request" className="btn-asym bg-primary text-primary-foreground hover:bg-primary/90">
             Request help <ArrowUpRight aria-hidden="true" />
           </ActionLink>
         </div>
@@ -304,16 +304,16 @@ function SiteHeader({
           >
             <Menu aria-hidden="true" />
           </SheetTrigger>
-          <SheetContent side="right" className="w-[min(88vw,360px)] bg-[#FAFAF7] p-5">
-            <SheetTitle className="font-heading text-lg text-[#244C3A]">Blanket Run</SheetTitle>
-            <SheetDescription className="text-[#68766b]">Warmth, delivered together.</SheetDescription>
+          <SheetContent side="right" className="w-[min(88vw,360px)] bg-card p-5">
+            <SheetTitle className="font-heading text-lg text-primary">Blanket Run</SheetTitle>
+            <SheetDescription className="text-muted-foreground">Warmth, delivered together.</SheetDescription>
             <div className="mt-6 flex flex-col gap-1">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-lg px-3 py-3 text-sm font-medium text-[#536257] transition-colors hover:bg-[#E8EFE9] hover:text-[#244C3A]"
+                  className="rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
                 >
                   {item.label}
                 </a>
@@ -323,7 +323,7 @@ function SiteHeader({
               <ActionLink href="/dashboard" variant="outline" onClick={() => setMobileMenuOpen(false)}>
                 Sign in
               </ActionLink>
-              <ActionLink href="/dashboard?intent=request" className="bg-[#244C3A] text-white hover:bg-[#1c3e2e]" onClick={() => setMobileMenuOpen(false)}>
+              <ActionLink href="/dashboard?intent=request" className="bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => setMobileMenuOpen(false)}>
                 Request help <ArrowRight aria-hidden="true" />
               </ActionLink>
             </div>
@@ -336,36 +336,39 @@ function SiteHeader({
 
 function Hero() {
   return (
-    <section className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:min-h-[590px] lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.48, ease: "easeOut" }}
-        className="relative z-10"
-      >
-        <Badge variant="outline" className="h-auto gap-2 border-[#dce6db] bg-white/70 px-3 py-1.5 text-xs font-semibold tracking-[.02em] text-[#47694f]">
-          <span className="size-1.5 rounded-full bg-[#6f9472]" />
-          Neighbours helping neighbours
-        </Badge>
-        <h1 className="type-display mt-6 max-w-[660px] font-semibold text-[#252925]">
-          Warmth, delivered <span className="text-[#244C3A]">together.</span>
-        </h1>
-        <p className="mt-6 max-w-[540px] text-base leading-7 text-[#626d64] sm:text-lg sm:leading-8">
-          A little help can make a cold season kinder. Blanket Run brings neighbours who need winter essentials together with people ready to help.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <ActionLink href="/dashboard?intent=request" size="lg" className="btn-asym h-11 gap-2 bg-[#244C3A] px-5 text-sm text-white shadow-button transition hover:-translate-y-0.5 hover:bg-[#1c3e2e] hover:shadow-button-hover">
-            Request help <ArrowRight aria-hidden="true" />
-          </ActionLink>
-          <ActionLink href="/dashboard?intent=volunteer" variant="outline" size="lg" className="btn-asym-mirror h-11 gap-2 border-[#d9e0d8] bg-white/60 px-5 text-sm text-[#3d5945] transition hover:-translate-y-0.5 hover:bg-white">
-            Become a volunteer <HeartHandshake aria-hidden="true" />
-          </ActionLink>
-        </div>
-        <a href="#how-it-works" className="mt-9 inline-flex items-center gap-2 text-sm font-medium text-[#68766b] transition-colors hover:text-[#244C3A]">
-          See how it works <ArrowDown className="size-3.5" aria-hidden="true" />
-        </a>
-      </motion.div>
-      <HeroIllustration />
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
+      <div className="pointer-events-none absolute -right-32 -top-40 size-[520px] rounded-full bg-highlight/10 blur-3xl" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:min-h-[590px] lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.48, ease: "easeOut" }}
+          className="relative z-10"
+        >
+          <Badge variant="outline" className="h-auto gap-2 border-primary-foreground/25 bg-primary-foreground/10 px-3 py-1.5 text-xs font-semibold tracking-[.02em] text-primary-foreground">
+            <span className="size-1.5 rounded-full bg-highlight" />
+            Neighbours helping neighbours
+          </Badge>
+          <h1 className="type-display mt-6 max-w-[660px] font-semibold text-primary-foreground">
+            Warmth, delivered <span className="text-highlight">together.</span>
+          </h1>
+          <p className="mt-6 max-w-[540px] text-base leading-7 text-primary-foreground/80 sm:text-lg sm:leading-8">
+            A little help can make a cold season kinder. Blanket Run brings neighbours who need winter essentials together with people ready to help.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ActionLink href="/dashboard?intent=request" size="lg" className="btn-asym h-11 gap-2 bg-card px-5 text-sm text-primary shadow-button transition hover:-translate-y-0.5 hover:bg-background hover:shadow-button-hover">
+              Request help <ArrowRight aria-hidden="true" />
+            </ActionLink>
+            <ActionLink href="/dashboard?intent=volunteer" variant="outline" size="lg" className="btn-asym-mirror h-11 gap-2 border-primary-foreground/30 bg-primary-foreground/5 px-5 text-sm text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary-foreground/10">
+              Become a volunteer <HeartHandshake aria-hidden="true" />
+            </ActionLink>
+          </div>
+          <a href="#how-it-works" className="mt-9 inline-flex items-center gap-2 text-sm font-medium text-primary-foreground/75 transition-colors hover:text-primary-foreground">
+            See how it works <ArrowDown className="size-3.5" aria-hidden="true" />
+          </a>
+        </motion.div>
+        <HeroIllustration />
+      </div>
     </section>
   );
 }
@@ -379,37 +382,37 @@ function HeroIllustration() {
       className="relative mx-auto flex aspect-[1.08] w-full max-w-[540px] items-center justify-center"
       aria-hidden="true"
     >
-      <div className="absolute inset-[8%] rounded-full bg-[#E8EFE9]" />
-      <div className="absolute right-[10%] top-[12%] size-16 rounded-full border border-[#d8e2d8]" />
+      <div className="absolute inset-[8%] rounded-full bg-primary-foreground/10" />
+      <div className="absolute right-[10%] top-[12%] size-16 rounded-full border border-primary-foreground/20" />
       <motion.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 grid size-[68%] place-items-center rounded-[34%_46%_38%_45%] border border-[#d8e1d7] bg-[#f7f8f2] shadow-card-hover"
+        className="relative z-10 grid size-[68%] place-items-center rounded-[34%_46%_38%_45%] border border-border bg-card shadow-card-hover"
       >
-        <div className="relative grid size-[70%] place-items-center overflow-hidden rounded-[30%_38%_28%_38%] bg-[#244C3A]">
-          <div className="absolute inset-0 opacity-30 [background-image:repeating-linear-gradient(45deg,transparent_0,transparent_12px,#b6c8b7_13px,#b6c8b7_14px)]" />
-          <div className="absolute inset-x-0 top-[22%] h-4 bg-[#D6A64F]" />
-          <div className="absolute inset-x-0 bottom-[22%] h-4 bg-[#D6A64F]" />
-          <span className="relative grid size-20 place-items-center rounded-3xl border border-white/30 bg-white/10 text-[#f5f1de] backdrop-blur-sm sm:size-24">
+        <div className="relative grid size-[70%] place-items-center overflow-hidden rounded-[30%_38%_28%_38%] bg-primary">
+          <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent_0,transparent_12px,currentColor_13px,currentColor_14px)] text-primary-foreground opacity-20" />
+          <div className="absolute inset-x-0 top-[22%] h-4 bg-highlight" />
+          <div className="absolute inset-x-0 bottom-[22%] h-4 bg-highlight" />
+          <span className="relative grid size-20 place-items-center rounded-3xl border border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground backdrop-blur-sm sm:size-24">
             <HeartHandshake className="size-11 stroke-[1.35]" />
           </span>
         </div>
-        <span className="absolute -bottom-4 right-[8%] grid size-11 place-items-center rounded-2xl border border-[#e7e9e2] bg-white text-[#244C3A] shadow-card">
-          <Heart className="size-5 fill-[#D6A64F] stroke-[#D6A64F]" />
+        <span className="absolute -bottom-4 right-[8%] grid size-11 place-items-center rounded-2xl border border-border bg-card text-primary shadow-card">
+          <Heart className="size-5 fill-highlight stroke-highlight" />
         </span>
       </motion.div>
       <motion.div
         animate={{ y: [0, 5, 0] }}
         transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-[3%] top-[24%] grid size-12 place-items-center rounded-2xl border border-[#e3e7df] bg-white text-[#52745a] shadow-card sm:size-14"
+        className="absolute left-[3%] top-[24%] grid size-12 place-items-center rounded-2xl border border-border bg-card text-primary shadow-card sm:size-14"
       >
         <Snowflake className="size-6" />
       </motion.div>
-      <span className="absolute bottom-[13%] left-[12%] grid size-11 place-items-center rounded-2xl border border-[#e3e7df] bg-white text-[#bf9244] shadow-card">
+      <span className="absolute bottom-[13%] left-[12%] grid size-11 place-items-center rounded-2xl border border-border bg-highlight/20 text-accent-foreground shadow-card">
         <PackageCheck className="size-5" />
       </span>
-      <span className="absolute right-[7%] top-[25%] grid size-10 place-items-center rounded-full bg-[#D6A64F]/20 text-[#8d6a2d]">
-        <span className="size-2 rounded-full bg-[#D6A64F]" />
+      <span className="absolute right-[7%] top-[25%] grid size-10 place-items-center rounded-full bg-highlight/20 text-accent-foreground">
+        <span className="size-2 rounded-full bg-highlight" />
       </span>
     </motion.div>
   );
@@ -435,14 +438,14 @@ function CountUp({ value }: { value: number | null }) {
 
 function ImpactSection({ impact, error }: { impact: Impact | null; error: string | null }) {
   return (
-    <section id="impact" className="border-y border-[#e6e9e2] bg-white/55">
+    <section id="impact" className="border-y border-border bg-card">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-[#66766b]">Real community impact</p>
-            <h2 className="type-page mt-1.5 font-semibold text-[#2e4134]">Every bit of warmth counts.</h2>
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-muted-foreground">Real community impact</p>
+            <h2 className="type-page mt-1.5 font-semibold text-primary">Every bit of warmth counts.</h2>
           </div>
-          <p className="text-sm text-[#68766b]">Live numbers from the community board</p>
+          <p className="text-sm text-muted-foreground">Live numbers from the community board</p>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {impactMetrics.map((metric, index) => (
@@ -452,17 +455,17 @@ function ImpactSection({ impact, error }: { impact: Impact | null; error: string
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="rounded-xl border border-[#e7eae3] bg-[#FAFAF7] px-4 py-4 shadow-card transition-[box-shadow,border-color] hover:border-[#cbd8cc] hover:shadow-card-hover sm:px-5 sm:py-5"
+              className="rounded-xl border border-border bg-card px-4 py-4 shadow-card transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-card-hover sm:px-5 sm:py-5"
             >
-              <p className="text-[clamp(1.65rem,3vw,2.1rem)] font-semibold leading-none tracking-[-.055em] text-[#244C3A]">
+              <p className="text-[clamp(1.65rem,3vw,2.1rem)] font-semibold leading-none tracking-[-.055em] text-primary">
                 <CountUp value={impact?.[metric.key] ?? null} />
               </p>
-              <p className="mt-3 text-sm font-semibold text-[#405045]">{metric.label}</p>
-              <p className="mt-1 text-xs leading-5 text-[#68766b]">{metric.detail}</p>
+              <p className="mt-3 text-sm font-semibold text-primary">{metric.label}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{metric.detail}</p>
             </motion.div>
           ))}
         </div>
-        {error && <p role="status" className="mt-4 text-sm text-[#80513e]">Live impact is temporarily unavailable: {error}</p>}
+        {error && <p role="status" className="mt-4 text-sm text-destructive">Live impact is temporarily unavailable: {error}</p>}
       </div>
     </section>
   );
@@ -472,16 +475,16 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[.14em] text-[#66766b]">A simple way to show up</p>
-        <h2 className="type-section mt-3 font-semibold text-[#252925]">
-          Small steps. <span className="text-[#244C3A]">Real warmth.</span>
+        <p className="text-xs font-bold uppercase tracking-[.14em] text-muted-foreground">A simple way to show up</p>
+        <h2 className="type-section mt-3 font-semibold text-foreground">
+          Small steps. <span className="text-primary">Real warmth.</span>
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#626d64]">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground">
           Asking for help or offering it should feel simple. The community takes it from there.
         </p>
       </div>
       <div className="relative mt-11 grid gap-4 md:grid-cols-3">
-        <div className="absolute left-[17%] right-[17%] top-8 hidden border-t border-dashed border-[#d9e2d9] md:block" aria-hidden="true" />
+        <div className="absolute left-[17%] right-[17%] top-8 hidden border-t border-dashed border-border md:block" aria-hidden="true" />
         {howItWorks.map((step, index) => (
           <motion.article
             key={step.number}
@@ -489,14 +492,16 @@ function HowItWorks() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.32, delay: index * 0.08 }}
-            className="relative rounded-2xl border border-[#e5e9e2] bg-white p-5 shadow-card transition-[box-shadow,border-color] hover:border-[#cbd8cc] hover:shadow-card-hover sm:p-6"
+            className="relative rounded-2xl border border-border bg-card p-5 shadow-card transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-card-hover sm:p-6"
           >
             <div className="flex items-center justify-between">
-              <span className="grid size-12 place-items-center rounded-2xl bg-[#E8EFE9] text-[#315d45] [&_svg]:size-5">{step.icon}</span>
-              <span className="text-xs font-semibold tabular-nums text-[#b3bcb3]">{step.number}</span>
+              <span className="grid size-12 place-items-center rounded-2xl bg-secondary text-primary [&_svg]:size-5">{step.icon}</span>
+              <span className="grid size-7 place-items-center rounded-lg bg-accent/15 text-xs font-bold tabular-nums text-accent-foreground">
+                {step.number}
+              </span>
             </div>
-            <h3 className="mt-5 text-lg font-semibold tracking-[-.02em] text-[#35463a]">{step.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#68766b]">{step.description}</p>
+            <h3 className="mt-5 text-lg font-semibold tracking-[-.02em] text-primary">{step.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p>
           </motion.article>
         ))}
       </div>
@@ -514,15 +519,15 @@ function FeaturedRequests({
   loading: boolean;
 }) {
   return (
-    <section id="requests" className="border-y border-[#e6e9e2] bg-[#f1f4ef]">
+    <section id="requests" className="border-y border-border bg-secondary">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-[#66766b]">Help close to home</p>
-            <h2 className="type-section mt-2 max-w-3xl font-semibold text-[#252925]">Open requests from the community</h2>
-            <p className="mt-3 max-w-xl text-base leading-7 text-[#626d64]">A few of the latest needs neighbours have shared. Personal notes and account details stay private.</p>
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-muted-foreground">Help close to home</p>
+            <h2 className="type-section mt-2 max-w-3xl font-semibold text-foreground">Open requests from the community</h2>
+            <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">A few of the latest needs neighbours have shared. Personal notes and account details stay private.</p>
           </div>
-          <ActionLink href="/dashboard?intent=volunteer" variant="outline" className="gap-2 border-[#d4ded4] bg-white text-[#355641]">
+          <ActionLink href="/dashboard?intent=volunteer" variant="outline" className="gap-2 border-border bg-card text-primary">
             Explore requests <ArrowUpRight aria-hidden="true" />
           </ActionLink>
         </div>
@@ -531,17 +536,17 @@ function FeaturedRequests({
           {loading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 grid gap-3 md:grid-cols-3" aria-label="Loading featured requests">
               {Array.from({ length: 3 }, (_, index) => (
-                <div key={index} className="h-[210px] animate-pulse rounded-2xl border border-[#e0e6df] bg-white/70 shadow-card" />
+                <div key={index} className="h-[210px] animate-pulse rounded-2xl border border-border bg-card/70 shadow-card" />
               ))}
             </motion.div>
           ) : error ? (
-            <motion.p key="error" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-xl border border-[#e0e6df] bg-white p-5 text-base leading-7 text-[#80513e] shadow-card">
+            <motion.p key="error" role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-xl border border-border bg-card p-5 text-base leading-7 text-destructive shadow-card">
               Open requests are temporarily unavailable: {error}
             </motion.p>
           ) : requests.length === 0 ? (
-            <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-2xl border border-dashed border-[#d6dfd5] bg-white/75 px-5 py-9 text-center shadow-card">
-              <p className="text-sm font-semibold text-[#445449]">No open requests right now.</p>
-              <p className="mt-2 text-sm leading-6 text-[#68766b]">When a neighbour shares a need, it will appear here.</p>
+            <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 rounded-2xl border border-dashed border-border bg-card/75 px-5 py-9 text-center shadow-card">
+              <p className="text-sm font-semibold text-primary">No open requests right now.</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">When a neighbour shares a need, it will appear here.</p>
             </motion.div>
           ) : (
             <motion.div key="requests" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-7 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -552,25 +557,28 @@ function FeaturedRequests({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: index * 0.05 }}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl border border-[#e0e6df] bg-white p-5 shadow-card transition-[box-shadow,border-color] hover:border-[#bacbbb] hover:shadow-card-hover"
+                  className="rounded-2xl border border-border bg-card p-5 shadow-card transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-card-hover"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#E8EFE9] text-[#3f694b] [&_svg]:size-[18px]">{categoryIcon(request.category)}</span>
-                    <Badge variant={request.urgency === "urgent" ? "destructive" : "secondary"} className="capitalize">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary text-primary [&_svg]:size-[18px]">{categoryIcon(request.category)}</span>
+                    <Badge
+                      variant={request.urgency === "urgent" ? "outline" : "secondary"}
+                      className={`capitalize ${request.urgency === "urgent" ? "border-accent/40 bg-accent/15 text-accent-foreground" : ""}`}
+                    >
                       {request.urgency === "urgent" ? "Urgent" : request.urgency === "normal" ? "Standard" : "Flexible"}
                     </Badge>
                   </div>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-[.08em] text-[#68766b]">{categoryName(request.category)}</p>
-                  <h3 className="mt-1 text-lg font-semibold tracking-[-.02em] text-[#304236]">{request.item}</h3>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#68766b]">
-                    <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-[#78927c]" />{request.area}</span>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[.08em] text-muted-foreground">{categoryName(request.category)}</p>
+                  <h3 className="mt-1 text-lg font-semibold tracking-[-.02em] text-primary">{request.item}</h3>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-primary" />{request.area}</span>
                     <span>{request.quantity} {request.quantity === 1 ? "item" : "items"}</span>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#edf0eb] pt-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4c654f]">
-                      <span className="size-1.5 rounded-full bg-[#789d7b]" /> Open request
+                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+                      <span className="size-1.5 rounded-full bg-primary" /> Open request
                     </span>
-                    <span className="text-xs text-[#68766b]">{formatDate(request.created_at)}</span>
+                    <span className="text-xs text-muted-foreground">{formatDate(request.created_at)}</span>
                   </div>
                 </motion.article>
               ))}
@@ -590,44 +598,46 @@ function formatDate(value: string) {
 
 function CommunityImpact() {
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[.9fr_1.1fr]">
-      <div className="relative mx-auto grid aspect-square w-full max-w-[420px] place-items-center rounded-[34px] border border-[#e3e8e1] bg-[#E8EFE9]">
-        <div className="absolute inset-[12%] rounded-full border border-[#cad9cb]" />
-        <div className="absolute inset-[25%] rounded-full border border-[#cad9cb]" />
-        <span className="absolute left-[18%] top-[22%] grid size-12 place-items-center rounded-2xl bg-white text-[#446b4a] shadow-card">
-          <HeartHandshake className="size-6" />
-        </span>
-        <span className="absolute bottom-[22%] right-[18%] grid size-12 place-items-center rounded-2xl bg-white text-[#9a7436] shadow-card">
-          <PackageCheck className="size-6" />
-        </span>
-        <span className="relative z-10 grid size-24 place-items-center rounded-[28px] bg-[#244C3A] text-white shadow-card-hover">
-          <HeartHandshake className="size-11 stroke-[1.4]" />
-        </span>
-        <span className="absolute right-[20%] top-[22%] size-2 rounded-full bg-[#D6A64F]" />
-        <span className="absolute bottom-[20%] left-[22%] size-2 rounded-full bg-[#6c9270]" />
-      </div>
-      <div className="max-w-xl">
-        <p className="text-xs font-bold uppercase tracking-[.14em] text-[#66766b]">A community care network</p>
-        <h2 className="type-section mt-3 font-semibold text-[#252925]">
-          Neighbourhood care, <span className="text-[#244C3A]">made practical.</span>
-        </h2>
-        <p className="mt-5 text-base leading-7 text-[#626d64]">
-          Blanket Run gives people one simple place to ask for winter essentials and a clear way for others to respond. Requests stay focused on what is needed and the neighbourhood, so help can find its way without sharing private details publicly.
-        </p>
-        <ul className="mt-6 space-y-3">
-          {[
-            "A clear community board for open needs",
-            "A simple claim-and-deliver volunteer flow",
-            "Public previews that leave personal notes private",
-          ].map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-base leading-6 text-[#536257]">
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#E8EFE9] text-[#42684a]"><Check className="size-3" /></span>
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-7 inline-flex items-center gap-2 rounded-lg border border-[#e5e9e2] bg-white px-3 py-2.5 text-sm text-[#536257]">
-          <ShieldCheck className="size-4 text-[#55755a]" /> Neighbourhood-level details. Private account data.
+    <section className="bg-card">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[.9fr_1.1fr]">
+        <div className="relative mx-auto grid aspect-square w-full max-w-[420px] place-items-center rounded-[34px] border border-border bg-secondary">
+          <div className="absolute inset-[12%] rounded-full border border-border" />
+          <div className="absolute inset-[25%] rounded-full border border-border" />
+          <span className="absolute left-[18%] top-[22%] grid size-12 place-items-center rounded-2xl bg-card text-primary shadow-card">
+            <HeartHandshake className="size-6" />
+          </span>
+          <span className="absolute bottom-[22%] right-[18%] grid size-12 place-items-center rounded-2xl bg-card text-accent-foreground shadow-card">
+            <PackageCheck className="size-6" />
+          </span>
+          <span className="relative z-10 grid size-24 place-items-center rounded-[28px] bg-primary text-primary-foreground shadow-card-hover">
+            <HeartHandshake className="size-11 stroke-[1.4]" />
+          </span>
+          <span className="absolute right-[20%] top-[22%] size-2 rounded-full bg-highlight" />
+          <span className="absolute bottom-[20%] left-[22%] size-2 rounded-full bg-primary" />
+        </div>
+        <div className="max-w-xl">
+          <p className="text-xs font-bold uppercase tracking-[.14em] text-muted-foreground">A community care network</p>
+          <h2 className="type-section mt-3 font-semibold text-foreground">
+            Neighbourhood care, <span className="text-primary">made practical.</span>
+          </h2>
+          <p className="mt-5 text-base leading-7 text-muted-foreground">
+            Blanket Run gives people one simple place to ask for winter essentials and a clear way for others to respond. Requests stay focused on what is needed and the neighbourhood, so help can find its way without sharing private details publicly.
+          </p>
+          <ul className="mt-6 space-y-3">
+            {[
+              "A clear community board for open needs",
+              "A simple claim-and-deliver volunteer flow",
+              "Public previews that leave personal notes private",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-base leading-6 text-muted-foreground">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-primary"><Check className="size-3" /></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-sm text-muted-foreground">
+            <ShieldCheck className="size-4 text-primary" /> Neighbourhood-level details. Private account data.
+          </div>
         </div>
       </div>
     </section>
@@ -637,21 +647,21 @@ function CommunityImpact() {
 function FinalCallToAction() {
   return (
     <section className="px-5 pb-16 sm:px-8 sm:pb-20">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[#244C3A] px-6 py-12 text-center text-white shadow-card-hover sm:px-12 sm:py-16">
-        <div className="pointer-events-none absolute -right-10 -top-20 size-64 rounded-full border border-white/10" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-2 -top-12 size-48 rounded-full border border-white/10" aria-hidden="true" />
-        <p className="text-xs font-bold uppercase tracking-[.14em] text-[#d2dfd2]">There is a place for everyone</p>
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-primary px-6 py-12 text-center text-primary-foreground shadow-card-hover sm:px-12 sm:py-16">
+        <div className="pointer-events-none absolute -right-10 -top-20 size-64 rounded-full border border-primary-foreground/10" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-2 -top-12 size-48 rounded-full border border-primary-foreground/10" aria-hidden="true" />
+        <p className="text-xs font-bold uppercase tracking-[.14em] text-highlight">There is a place for everyone</p>
         <h2 className="type-section mx-auto mt-3 max-w-2xl font-semibold">
           A little warmth can make a big difference.
         </h2>
-        <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-[#e1e9e1]">
+        <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-primary-foreground">
           Ask for what you need, or help a neighbour get through a colder day.
         </p>
         <div className="relative mt-7 flex flex-wrap justify-center gap-3">
-          <ActionLink href="/dashboard?intent=request" size="lg" className="btn-asym h-11 bg-[#FAFAF7] px-5 text-[#244C3A] hover:bg-white">
+          <ActionLink href="/dashboard?intent=request" size="lg" className="btn-asym h-11 bg-card px-5 text-primary hover:bg-card">
             Request help <ArrowRight aria-hidden="true" />
           </ActionLink>
-          <ActionLink href="/dashboard?intent=volunteer" variant="outline" size="lg" className="btn-asym-mirror h-11 border-white/30 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white">
+          <ActionLink href="/dashboard?intent=volunteer" variant="outline" size="lg" className="btn-asym-mirror h-11 border-primary-foreground/30 bg-transparent px-5 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
             Become a volunteer <HeartHandshake aria-hidden="true" />
           </ActionLink>
         </div>
@@ -662,24 +672,24 @@ function FinalCallToAction() {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-[#e6e9e2] bg-white/55">
+    <footer className="border-t border-border bg-card">
       <div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
-        <Link href="/" className="flex w-fit items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#527d61]">
-          <span className="grid size-9 place-items-center rounded-xl bg-[#244C3A] text-white"><Snowflake className="size-[18px]" /></span>
+        <Link href="/" className="flex w-fit items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground"><Snowflake className="size-[18px]" /></span>
           <span>
-            <span className="block text-sm font-bold tracking-[-.04em] text-[#263b2f]">Blanket Run</span>
-            <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[.1em] text-[#68766b]">Warmth, delivered together</span>
+            <span className="block text-sm font-bold tracking-[-.04em] text-primary">Blanket Run</span>
+            <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[.1em] text-muted-foreground">Warmth, delivered together</span>
           </span>
         </Link>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#536257]">
-          <a href="#how-it-works" className="transition-colors hover:text-[#244C3A]">How it works</a>
-          <a href="#requests" className="transition-colors hover:text-[#244C3A]">Open requests</a>
-          <Link href="/dashboard" className="transition-colors hover:text-[#244C3A]">Dashboard</Link>
-          <a href="https://github.com/JOYSWARNAKAR/blanket-run" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-[#244C3A]">
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <a href="#how-it-works" className="transition-colors hover:text-primary">How it works</a>
+          <a href="#requests" className="transition-colors hover:text-primary">Open requests</a>
+          <Link href="/dashboard" className="transition-colors hover:text-primary">Dashboard</Link>
+          <a href="https://github.com/JOYSWARNAKAR/blanket-run" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-primary">
             GitHub <ArrowUpRight className="size-3" aria-hidden="true" />
           </a>
         </nav>
-        <p className="text-xs text-[#68766b]">© {new Date().getFullYear()} Blanket Run</p>
+        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Blanket Run</p>
       </div>
     </footer>
   );
